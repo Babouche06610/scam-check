@@ -11,5 +11,5 @@ for name in ("README.md", "README.fr.md"):
     counts.append((text.count("\n## "), text.count("<details>"), text.count("</details>"), text.count("- [ ]")))
 if counts[0] != counts[1]:
     bad.append(f"the two languages are different: {counts}")
-print("links OK" if not bad else "")
-sys.exit("\n".join(bad))
+print(len(counts), "languages checked")
+sys.exit("\n".join(bad) or 0)
